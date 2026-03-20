@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الدفع - زاد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* أنماط إضافية خاصة بصفحة الدفع */
+        .checkout-wrapper {
+            max-width: 650px;
+            margin: 40px auto;
+            flex: 1;
+            width: 100%;
+            padding: 0 15px;
+        }
+        
+        .checkout-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 1px solid #e7e7e7;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .checkout-header {
+            background: linear-gradient(135deg, #131921 0%, #232f3e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid #febd69;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .checkout-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(254,189,105,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .checkout-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .checkout-header h1 i {
+            color: #febd69;
+            margin-left: 10px;
+        }
+        
+        .order-number {
+            background: rgba(254, 189, 105, 0.15);
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 10px;
+            border: 1px solid rgba(254, 189, 105, 0.3);
+            position: relative;
+        }
+        
+        .order-number span {
+            color: #febd69;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-right: 5px;
+        }
+        
+        .checkout-body {
+            padding: 30px;
+        }
+        
+        .order-details {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-right: 4px solid #ffc107;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .order-details:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .order-details h3 {
+            margin-bottom: 15px;
+            color: #232f3e;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .order-details h3 i {
+            color: #febd69;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ffc107;
+            transition: all 0.3s ease;
+        }
+        
+        .order-item:hover {
+            background: rgba(255, 193, 7, 0.05);
+            padding: 10px 15px;
+            margin: 0 -15px;
+        }
+        
+        .item-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .item-price {
+            font-weight: bold;
+            color: #B12704;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ffc107;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .total-amount {
+            color: #B12704;
+            font-size: 1.4rem;
+        }
+        
+        .amount-box {
+            background: linear-gradient(145deg, #febd69, #f3a847);
+            color: #131921;
+            padding: 20px;
+            border-radius: 50px;
+            text-align: center;
+            margin: 25px 0;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .amount-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            20%, 100% { transform: translateX(100%); }
+        }
+        
+        .amount-box span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .bank-details {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-right: 4px solid #febd69;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .bank-details:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .bank-details h3 {
+            margin-bottom: 20px;
+            color: #232f3e;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .bank-details h3 i {
+            color: #febd69;
+        }
+        
+        .bank-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 12px;
+        }
+        
+        .bank-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .bank-label {
+            font-weight: bold;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .bank-value {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 6px 15px;
+            border-radius: 30px;
+            border: 2px solid #febd69;
+            direction: ltr;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .bank-value:hover {
+            background: #febd69;
+            color: #131921;
+        }
+        
+        .copy-btn {
+            background: #e9ecef;
+            border: 1px solid #ced4da;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .copy-btn:hover {
+            background: #febd69;
+            border-color: #febd69;
+            color: #131921;
+            transform: scale(1.05);
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-right: 4px solid #2196F3;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .instructions h3 {
+            margin-bottom: 20px;
+            color: #232f3e;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions h3 i {
+            color: #2196F3;
+        }
+        
+        .instruction-step {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            align-items: center;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .instruction-step:hover {
+            background: rgba(33, 150, 243, 0.1);
+            transform: translateX(-5px);
+        }
+        
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: #2196F3;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .step-text {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        
+        .whatsapp-payment-btn {
+            background: #25D366;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .whatsapp-payment-btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .whatsapp-payment-btn i {
+            font-size: 1.4rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .info-note {
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0,0,0,0.02);
+            border-radius: 4px;
+        }
+        
+        .footer-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid #eee;
+        }
+        
+        .btn-secondary {
+            flex: 1;
+            padding: 14px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-confirm {
+            flex: 1;
+            padding: 14px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .btn-confirm:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+        
+        .toast-message {
+            background: #232f3e;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: toastIn 0.3s ease;
+            border-right: 4px solid #febd69;
+            pointer-events: auto;
+            min-width: 300px;
+        }
+        
+        .toast-message.success {
+            border-right-color: #28a745;
+        }
+        
+        .toast-message.error {
+            border-right-color: #dc3545;
+        }
+        
+        @keyframes toastIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 9998;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .loading-spinner {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            animation: scaleIn 0.3s ease;
+        }
+        
+        .loading-spinner i {
+            font-size: 3rem;
+            color: #febd69;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        @media (max-width: 640px) {
+            .checkout-wrapper {
+                margin: 20px auto;
+            }
+            .checkout-header h1 {
+                font-size: 1.5rem;
+            }
+            .amount-box {
+                font-size: 1.6rem;
+                padding: 15px;
+            }
+            .footer-buttons {
+                flex-direction: column;
+            }
+            .bank-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .bank-value {
+                width: 100%;
+            }
+            .toast-message {
+                min-width: auto;
+                width: calc(100% - 40px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- واتساب -->
+<a href="https://wa.me/249919000011?text=مرحباً%20زاد،%20لدي%20استفسار%20عن%20الدفع" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span>تواصل معنا</span>
+</a>
+
+<!-- شاشة التحميل -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner">
+        <i class="fas fa-spinner"></i>
+        <p>جاري التحميل...</p>
+    </div>
+</div>
+
+<!-- حاوية الرسائل -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- الهيدر -->
+<header class="amazon-header">
+    <div class="nav-top">
+        <div class="nav-left">
+            <div class="mobile-menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="images/logo.png" alt="ZADZONE" style="height: 40px; width: auto;">
+                    <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                        <span style="color: #ffffff; font-size: 18px; font-weight: 900;">
+                            ZAD<span style="color: #febd69;">ZONE</span>
+                        </span>
+                        <span style="color: #ffffff; font-size: 14px; font-weight: bold;">
+                            زاد<span style="color: #febd69;">زون</span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+            <div class="location">
+                <i class="fas fa-map-marker-alt" style="color: #febd69;"></i>
+                <div class="location-text">
+                    <span class="location-line1">التوصيل إلى</span>
+                    <span class="location-line2">السودان</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-fill">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث في زاد...">
+                <button class="search-button" onclick="searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-right" id="userAuthZone">
+            <!-- سيتحمل ديناميكياً من main.js -->
+        </div>
+    </div>
+
+    <!-- القائمة السفلية -->
+    <div class="nav-bottom">
+        <ul>
+            <li class="has-dropdown">
+                <a href="#"><i class="fas fa-bars"></i> الكل</a>
+                <div class="dropdown-menu mega-dropdown">
+                    <div class="mega-grid">
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">📱 الإلكترونيات</div>
+                            <a href="category.html?cat=جوالات">جوالات</a>
+                            <a href="category.html?cat=تابلت">تابلت</a>
+                            <a href="category.html?cat=لاب توب">لاب توب</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">🏠 الأجهزة المنزلية</div>
+                            <a href="category.html?cat=ثلاجات">ثلاجات</a>
+                            <a href="category.html?cat=غسالات">غسالات</a>
+                            <a href="category.html?cat=مكيفات">مكيفات</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">👔 الملابس</div>
+                            <a href="category.html?cat=ملابس رجالية">رجالية</a>
+                            <a href="category.html?cat=ملابس نسائية">نسائية</a>
+                            <a href="category.html?cat=ملابس أطفال">أطفال</a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li><a href="category.html">جميع المنتجات</a></li>
+            <li><a href="category.html?cat=عروض اليوم" style="color: #febd69;">🔥 عروض اليوم</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- صفحة الدفع -->
+<main class="checkout-wrapper">
+    <div class="checkout-card">
+        <div class="checkout-header">
+            <h1><i class="fas fa-credit-card"></i> إتمام الدفع</h1>
+            <p class="order-number">
+                رقم الطلب: <span id="orderId">جاري التحميل...</span>
+            </p>
+        </div>
+
+        <div class="checkout-body">
+            <!-- تفاصيل الطلب -->
+            <div class="order-details" id="orderDetails">
+                <h3><i class="fas fa-shopping-bag"></i> تفاصيل الطلب</h3>
+                <div id="orderItemsList">
+                    <div class="order-item">
+                        <span class="item-name">جاري التحميل...</span>
+                        <span class="item-price">-</span>
+                    </div>
+                </div>
+                <div class="total-row">
+                    <span>المجموع الكلي:</span>
+                    <span class="total-amount" id="totalAmount">0 ج.س</span>
+                </div>
+            </div>
+
+            <!-- المبلغ المطلوب -->
+            <div class="amount-box">
+                <span id="displayAmount">0 ج.س</span>
+            </div>
+
+            <!-- بيانات التحويل البنكي -->
+            <div class="bank-details">
+                <h3><i class="fas fa-university"></i> بيانات التحويل البنكي</h3>
+                <div class="bank-row">
+                    <span class="bank-label">البنك:</span>
+                    <span class="bank-value">بنك الخرطوم</span>
+                </div>
+                <div class="bank-row">
+                    <span class="bank-label">اسم الحساب:</span>
+                    <span class="bank-value">زاد للتجارة</span>
+                </div>
+                <div class="bank-row">
+                    <span class="bank-label">رقم الحساب:</span>
+                    <span class="bank-value" id="accountNumber">3289668</span>
+                    <button class="copy-btn" onclick="copyAccountNumber()">
+                        <i class="fas fa-copy"></i> نسخ
+                    </button>
+                </div>
+            </div>
+
+            <!-- تعليمات الدفع -->
+            <div class="instructions">
+                <h3><i class="fas fa-clipboard-list"></i> خطوات إكمال الطلب:</h3>
+                
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">افتح تطبيق بنكك على الموبايل</div>
+                </div>
+                
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">حول المبلغ المطلوب إلى رقم الحساب أعلاه</div>
+                </div>
+                
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">احتفظ برقم العملية (الرقم المرجعي للتحويل)</div>
+                </div>
+                
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">صور الإيصال أو اكتب رقم العملية</div>
+                </div>
+                
+                <div class="instruction-step">
+                    <div class="step-number">5</div>
+                    <div class="step-text">أرسل صورة الإيصال عبر واتساب مع رقم الطلب</div>
+                </div>
+                
+                <a href="#" class="whatsapp-payment-btn" target="_blank" id="whatsappLink">
+                    <i class="fab fa-whatsapp"></i>
+                    أرسل الإيصال عبر واتساب
+                </a>
+                
+                <div class="info-note">
+                    <i class="fas fa-clock"></i> 
+                    سنقوم بتأكيد طلبك خلال ساعات العمل (8 صباحاً - 8 مساءً)
+                </div>
+            </div>
+
+            <!-- أزرار التنقل -->
+            <div class="footer-buttons">
+                <a href="cart.html" class="btn-secondary">
+                    <i class="fas fa-arrow-right"></i> العودة للسلة
+                </a>
+                <button onclick="confirmPayment()" class="btn-confirm">
+                    <i class="fas fa-check"></i> تأكيد إرسال الإيصال
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- الفوتر -->
+<footer class="footer">
+    <div class="footer-top">
+        <a href="#">العودة إلى الأعلى</a>
+    </div>
+    
+    <div class="footer-links">
+        <div class="footer-column">
+            <h4>عن زاد</h4>
+            <a href="about.html"><i class="fas fa-store"></i> من نحن</a>
+            <a href="blog.html"><i class="fas fa-blog"></i> المدونة</a>
+        </div>
+        <div class="footer-column">
+            <h4>خدمة العملاء</h4>
+            <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+            <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+            <a href="returns.html"><i class="fas fa-undo-alt"></i> سياسة الإرجاع</a>
+        </div>
+        <div class="footer-column">
+            <h4>الحساب</h4>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+            <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        </div>
+        <div class="footer-column">
+            <h4>تابعنا</h4>
+            <div style="display: flex; gap: 15px;">
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-whatsapp fa-2x"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2026 زاد - جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<!-- القائمة الجانبية للجوال -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-sidebar" id="mobileSidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-user-circle"></i>
+        <div class="sidebar-user-info">
+            <h3>مرحباً، زائر</h3>
+            <p>تسجيل الدخول أو إنشاء حساب</p>
+        </div>
+        <button class="sidebar-close" onclick="toggleSidebar()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-th-large"></i> التصنيفات الرئيسية</h4>
+        <a href="category.html?cat=إلكترونيات"><i class="fas fa-mobile-alt"></i> إلكترونيات</a>
+        <a href="category.html?cat=أجهزة منزلية"><i class="fas fa-home"></i> أجهزة منزلية</a>
+        <a href="category.html?cat=ملابس"><i class="fas fa-tshirt"></i> ملابس</a>
+        <a href="category.html?cat=عطور"><i class="fas fa-spray-can"></i> عطور</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-user"></i> حسابي</h4>
+        <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+        <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> سلة التسوق</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-headset"></i> خدمة العملاء</h4>
+        <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+        <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+        <a href="returns.html"><i class="fas fa-undo-alt"></i> الإرجاع</a>
+        <a href="about.html"><i class="fas fa-store"></i> عن زاد</a>
+    </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore-compat.js"></script>
+
+<!-- ملفات JavaScript -->
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+
+<!-- دوال صفحة الدفع -->
+<script>
+    function showToast(message, type = 'success', duration = 3000) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = `toast-message ${type}`;
+        const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+        toast.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.animation = 'toastOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
+        }, duration);
+    }
+
+    function showLoading(show = true) {
+        document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
+    }
+
+    window.copyAccountNumber = function() {
+        const accountNum = document.getElementById('accountNumber');
+        navigator.clipboard.writeText(accountNum.textContent)
+            .then(() => {
+                showToast('✅ تم نسخ رقم الحساب', 'success');
+                const btn = event.target.closest('.copy-btn');
+                btn.innerHTML = '<i class="fas fa-check"></i> تم';
+                btn.style.background = '#28a745';
+                btn.style.color = 'white';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-copy"></i> نسخ';
+                    btn.style.background = '';
+                    btn.style.color = '';
+                }, 2000);
+            })
+            .catch(() => showToast('❌ حدث خطأ في النسخ', 'error'));
+    };
+
+    async function loadOrderDetails() {
+        showLoading(true);
+        try {
+            await new Promise(resolve => setTimeout(resolve, 500));
+            const order = JSON.parse(localStorage.getItem('pendingOrder'));
+            if (!order) {
+                showToast('لا يوجد طلب pending', 'error');
+                setTimeout(() => window.location.href = 'index.html', 2000);
+                return;
+            }
+            document.getElementById('orderId').textContent = order.id || 'TS-' + Date.now();
+            const itemsList = document.getElementById('orderItemsList');
+            itemsList.innerHTML = '';
+            let total = 0;
+            if (order.items && order.items.length > 0) {
+                order.items.forEach(item => {
+                    const itemTotal = item.price * (item.quantity || 1);
+                    total += itemTotal;
+                    itemsList.innerHTML += `<div class="order-item"><span class="item-name">${item.name} × ${item.quantity || 1}</span><span class="item-price">${itemTotal.toLocaleString()} ج.س</span></div>`;
+                });
+            } else {
+                itemsList.innerHTML = '<div class="order-item"><span class="item-name">لا توجد منتجات</span><span class="item-price">0 ج.س</span></div>';
+            }
+            document.getElementById('totalAmount').textContent = total.toLocaleString() + ' ج.س';
+            document.getElementById('displayAmount').textContent = total.toLocaleString() + ' ج.س';
+            const whatsappLink = document.getElementById('whatsappLink');
+            const phoneNumber = '249919000011';
+            const message = `السلام عليكم، تم تحويل مبلغ الطلب رقم ${order.id || 'TS-' + Date.now()} بمبلغ ${total.toLocaleString()} ج.س`;
+            whatsappLink.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+        } catch (error) {
+            console.error('خطأ:', error);
+            showToast('❌ حدث خطأ في تحميل البيانات', 'error');
+        } finally {
+            showLoading(false);
+        }
+    }
+
+    window.confirmPayment = function() {
+        const order = JSON.parse(localStorage.getItem('pendingOrder'));
+        if (!order) {
+            showToast('لا يوجد طلب pending', 'error');
+            setTimeout(() => window.location.href = 'index.html', 1500);
+            return;
+        }
+        const transferRef = prompt('الرجاء إدخال رقم العملية (الرقم المرجعي للتحويل):');
+        if (transferRef && transferRef.trim().length >= 3) {
+            showLoading(true);
+            order.bankTransferRef = transferRef.trim();
+            order.status = 'payment_received_pending_verification';
+            order.paymentDate = new Date().toISOString();
+            order.paymentConfirmed = false;
+            localStorage.setItem('pendingOrder', JSON.stringify(order));
+            if (typeof db !== 'undefined') {
+                db.collection('Orders').doc(order.id).set(order, { merge: true })
+                    .catch(err => console.log('⚠️ خطأ:', err));
+            }
+            showLoading(false);
+            showToast('✅ تم استلام رقم التحويل! جاري تحويلك...', 'success', 2000);
+            setTimeout(() => window.location.href = 'order-confirmation.html', 2000);
+        } else {
+            showToast('❌ الرجاء إدخال رقم عملية صحيح', 'error');
+        }
+    };
+
+    window.addEventListener('load', () => loadOrderDetails());
+</script>
+
+</body>
+</html>

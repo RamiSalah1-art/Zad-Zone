@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن - زاد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* أنماط إضافية خاصة بصفحة من نحن */
+        .about-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .about-card {
+            background: white;
+            border-radius: var(--border-radius-lg, 12px);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .about-header {
+            background: linear-gradient(135deg, #131921 0%, #232f3e 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 4px solid #febd69;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(254,189,105,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .about-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .about-header h1 i {
+            color: #febd69;
+            margin-left: 10px;
+        }
+
+        .about-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .about-body {
+            padding: 50px;
+        }
+
+        .story-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+        }
+
+        .story-content h2 {
+            font-size: 2rem;
+            color: #232f3e;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .story-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 80px;
+            height: 3px;
+            background: #febd69;
+        }
+
+        .story-content p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .story-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .story-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            background: #febd69;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover .stat-icon {
+            transform: scale(1.1);
+        }
+
+        .stat-icon i {
+            font-size: 2rem;
+            color: #131921;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #232f3e;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .vision-mission {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .vision-box, .mission-box {
+            padding: 40px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .vision-box:hover, .mission-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .vision-box {
+            background: linear-gradient(135deg, #131921 0%, #232f3e 100%);
+            color: white;
+        }
+
+        .mission-box {
+            background: #febd69;
+            color: #131921;
+        }
+
+        .box-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .box-icon i {
+            font-size: 1.8rem;
+        }
+
+        .vision-box h3, .mission-box h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .vision-box p, .mission-box p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .values-section {
+            margin: 60px 0;
+        }
+
+        .values-section h2 {
+            font-size: 2rem;
+            color: #232f3e;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .values-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #febd69;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #febd69;
+        }
+
+        .value-card i {
+            font-size: 2.5rem;
+            color: #febd69;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover i {
+            color: #131921;
+            transform: scale(1.1);
+        }
+
+        .value-card h3 {
+            font-size: 1.3rem;
+            color: #232f3e;
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .value-card:hover h3,
+        .value-card:hover p {
+            color: #131921;
+        }
+
+        .team-section {
+            margin: 60px 0;
+        }
+
+        .team-section h2 {
+            font-size: 2rem;
+            color: #232f3e;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .team-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #febd69;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .member-image {
+            width: 150px;
+            height: 150px;
+            background: #febd69;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 3px solid #febd69;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .member-image {
+            border-color: #131921;
+        }
+
+        .member-image i {
+            font-size: 3.5rem;
+            color: #131921;
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            color: #232f3e;
+            margin-bottom: 5px;
+        }
+
+        .member-title {
+            color: #febd69;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .member-social a {
+            color: #666;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .member-social a:hover {
+            color: #febd69;
+            transform: translateY(-3px);
+        }
+
+        .contact-cta {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .contact-cta h3 {
+            color: #232f3e;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .contact-cta p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .contact-btn {
+            background: #febd69;
+            color: #131921;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: #f3a847;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-btn i {
+            margin-left: 8px;
+        }
+
+        @media (max-width: 992px) {
+            .story-section {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-header h1 {
+                font-size: 2.2rem;
+            }
+            .about-header p {
+                font-size: 1rem;
+            }
+            .about-body {
+                padding: 30px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .vision-mission {
+                grid-template-columns: 1fr;
+            }
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .story-content h2 {
+                font-size: 1.8rem;
+            }
+            .stat-number {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-header h1 {
+                font-size: 1.8rem;
+            }
+            .about-body {
+                padding: 20px;
+            }
+            .story-content h2 {
+                font-size: 1.5rem;
+            }
+            .vision-box, .mission-box {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- واتساب -->
+<a href="https://wa.me/249919000011" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span>تواصل معنا</span>
+</a>
+
+<!-- الهيدر -->
+<header class="amazon-header">
+    <div class="nav-top">
+        <div class="nav-left">
+            <div class="mobile-menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="images/logo.png" alt="ZADZONE" style="height: 40px; width: auto;">
+                    <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                        <span style="color: #ffffff; font-size: 18px; font-weight: 900;">
+                            ZAD<span style="color: #febd69;">ZONE</span>
+                        </span>
+                        <span style="color: #ffffff; font-size: 14px; font-weight: bold;">
+                            زاد<span style="color: #febd69;">زون</span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+            <div class="location">
+                <i class="fas fa-map-marker-alt" style="color: #febd69;"></i>
+                <div class="location-text">
+                    <span class="location-line1">التوصيل إلى</span>
+                    <span class="location-line2">السودان</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-fill">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث في زاد...">
+                <button class="search-button" onclick="searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-right" id="userAuthZone">
+            <!-- سيتحمل ديناميكياً من main.js -->
+        </div>
+    </div>
+
+    <!-- القائمة السفلية -->
+    <div class="nav-bottom">
+        <ul>
+            <li class="has-dropdown">
+                <a href="#"><i class="fas fa-bars"></i> الكل</a>
+                <div class="dropdown-menu mega-dropdown">
+                    <div class="mega-grid">
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">📱 الإلكترونيات</div>
+                            <a href="category.html?cat=جوالات">جوالات</a>
+                            <a href="category.html?cat=تابلت">تابلت</a>
+                            <a href="category.html?cat=لاب توب">لاب توب</a>
+                            <a href="category.html?cat=ساعات ذكية">ساعات ذكية</a>
+                            <a href="category.html?cat=سماعات">سماعات</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">🏠 الأجهزة المنزلية</div>
+                            <a href="category.html?cat=ثلاجات">ثلاجات</a>
+                            <a href="category.html?cat=غسالات">غسالات</a>
+                            <a href="category.html?cat=مكيفات">مكيفات</a>
+                            <a href="category.html?cat=بوتاجازات">بوتاجازات</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">👔 الملابس</div>
+                            <a href="category.html?cat=ملابس رجالية">رجالية</a>
+                            <a href="category.html?cat=ملابس نسائية">نسائية</a>
+                            <a href="category.html?cat=ملابس أطفال">أطفال</a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li><a href="category.html">جميع المنتجات</a></li>
+            <li><a href="category.html?cat=عروض اليوم" style="color: #febd69;">🔥 عروض اليوم</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- المحتوى الرئيسي -->
+<main class="about-container">
+    <div class="about-card">
+        <div class="about-header">
+            <h1><i class="fas fa-store"></i> من نحن</h1>
+            <p>قصة زاد - أكبر متجر إلكتروني في السودان</p>
+        </div>
+
+        <div class="about-body">
+            <div class="story-section">
+                <div class="story-content">
+                    <h2>قصة زاد</h2>
+                    <p>بدأت قصة زاد في عام 2020 بفكرة بسيطة: توفير منتجات عالية الجودة للسودانيين بأسعار منافسة وبخدمة توصيل موثوقة. انطلقنا من الخرطوم بطموح كبير لتغيير مفهوم التسوق الإلكتروني في السودان.</p>
+                    <p>اليوم، بعد سنوات من العمل الدؤوب، أصبح زاد واحداً من أكبر المتاجر الإلكترونية في السودان، نخدم آلاف العملاء يومياً ونوصل منتجاتنا إلى جميع ولايات السودان. فريقنا المكون من أكثر من 50 موظفاً يعمل بكل حب وشغف لتقديم أفضل تجربة تسوق لعملائنا.</p>
+                    <p>نحن في زاد نؤمن أن التسوق يجب أن يكون تجربة ممتعة وسهلة، لذلك نبذل قصارى جهدنا لتطوير منصتنا وخدماتنا باستمرار.</p>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600" alt="قصة زاد">
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">عميل سعيد</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-box"></i></div>
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">منتج</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-truck"></i></div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">ولاية</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-star"></i></div>
+                    <div class="stat-number">4.8</div>
+                    <div class="stat-label">تقييم العملاء</div>
+                </div>
+            </div>
+
+            <div class="vision-mission">
+                <div class="vision-box">
+                    <div class="box-icon"><i class="fas fa-eye"></i></div>
+                    <h3>رؤيتنا</h3>
+                    <p>أن نكون الخيار الأول للتسوق الإلكتروني في السودان، ونقدم تجربة تسوق استثنائية تلبي تطلعات عملائنا وتتجاوز توقعاتهم.</p>
+                </div>
+                <div class="mission-box">
+                    <div class="box-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>رسالتنا</h3>
+                    <p>تمكين كل سوداني من الوصول إلى أفضل المنتجات بأسعار منافسة، مع ضمان الجودة والموثوقية وسرعة التوصيل، ودعم الاقتصاد المحلي.</p>
+                </div>
+            </div>
+
+            <div class="values-section">
+                <h2>قيمنا</h2>
+                <div class="values-grid">
+                    <div class="value-card"><i class="fas fa-hand-holding-heart"></i><h3>العميل أولاً</h3><p>نضع عملاءنا في قلب كل قرار نتخذه</p></div>
+                    <div class="value-card"><i class="fas fa-check-circle"></i><h3>الجودة</h3><p>نضمن أن كل منتج يلبي أعلى معايير الجودة</p></div>
+                    <div class="value-card"><i class="fas fa-shield-alt"></i><h3>الموثوقية</h3><p>نفي بوعودنا ونحافظ على ثقة عملائنا</p></div>
+                    <div class="value-card"><i class="fas fa-rocket"></i><h3>الابتكار</h3><p>نطور خدماتنا باستمرار لنقدم أفضل تجربة</p></div>
+                    <div class="value-card"><i class="fas fa-handshake"></i><h3>النزاهة</h3><p>نتعامل بشفافية وأمان مع عملائنا وشركائنا</p></div>
+                    <div class="value-card"><i class="fas fa-heart"></i><h3>الشغف</h3><p>نحب ما نفعله ونعمل بشغف لتطوير زاد</p></div>
+                </div>
+            </div>
+
+            <div class="team-section">
+                <h2>فريق القيادة</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-image"><i class="fas fa-user-tie"></i></div>
+                        <h3>رامي صلاح</h3>
+                        <div class="member-title">المؤسس والرئيس التنفيذي</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-image"><i class="fas fa-user"></i></div>
+                        <h3>فاطمة عمر</h3>
+                        <div class="member-title">مديرة العمليات</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-image"><i class="fas fa-user"></i></div>
+                        <h3>خالد عبدالله</h3>
+                        <div class="member-title">مدير التسويق</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-cta">
+                <h3>تواصل معنا</h3>
+                <p>نحن هنا للإجابة على استفساراتك على مدار الساعة</p>
+                <a href="contact.html" class="contact-btn"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- الفوتر -->
+<footer class="footer">
+    <div class="footer-top">
+        <a href="#">العودة إلى الأعلى</a>
+    </div>
+    <div class="footer-links">
+        <div class="footer-column">
+            <h4>عن زاد</h4>
+            <a href="about.html"><i class="fas fa-store"></i> من نحن</a>
+            <a href="blog.html"><i class="fas fa-blog"></i> المدونة</a>
+        </div>
+        <div class="footer-column">
+            <h4>خدمة العملاء</h4>
+            <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+            <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+            <a href="returns.html"><i class="fas fa-undo-alt"></i> سياسة الإرجاع</a>
+        </div>
+        <div class="footer-column">
+            <h4>الحساب</h4>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+            <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        </div>
+        <div class="footer-column">
+            <h4>تابعنا</h4>
+            <div style="display: flex; gap: 15px;">
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-whatsapp fa-2x"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 زاد - جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<!-- القائمة الجانبية للجوال -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-sidebar" id="mobileSidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-user-circle"></i>
+        <div class="sidebar-user-info">
+            <h3>مرحباً، زائر</h3>
+            <p>تسجيل الدخول أو إنشاء حساب</p>
+        </div>
+        <button class="sidebar-close" onclick="toggleSidebar()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-th-large"></i> التصنيفات الرئيسية</h4>
+        <a href="category.html?cat=إلكترونيات"><i class="fas fa-mobile-alt"></i> إلكترونيات</a>
+        <a href="category.html?cat=أجهزة منزلية"><i class="fas fa-home"></i> أجهزة منزلية</a>
+        <a href="category.html?cat=ملابس"><i class="fas fa-tshirt"></i> ملابس</a>
+        <a href="category.html?cat=عطور"><i class="fas fa-spray-can"></i> عطور</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-user"></i> حسابي</h4>
+        <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+        <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> سلة التسوق</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-headset"></i> خدمة العملاء</h4>
+        <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+        <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+        <a href="returns.html"><i class="fas fa-undo-alt"></i> الإرجاع</a>
+        <a href="about.html"><i class="fas fa-store"></i> عن زاد</a>
+    </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+
+<!-- ملفات JavaScript -->
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+
+<!-- كود البحث -->
+<script>
+    window.searchProducts = function() {
+        const query = document.getElementById('searchInput')?.value;
+        if (query?.trim()) {
+            window.location.href = `category.html?search=${encodeURIComponent(query)}`;
+        }
+    };
+</script>
+
+</body>
+</html>

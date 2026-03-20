@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - زاد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* أنماط إضافية خاصة بصفحة تفاصيل المنتج */
+        .product-detail-page {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            min-height: 60vh;
+        }
+        
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-gallery {
+            position: relative;
+        }
+        
+        .main-images {
+            width: 100%;
+            height: 400px;
+            object-fit: contain;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            transition: transform 0.3s;
+        }
+        
+        .main-images:hover {
+            transform: scale(1.02);
+        }
+        
+        .thumbnail-images {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+        
+        .thumbnail:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .thumbnail.active {
+            border-color: #febd69;
+            transform: scale(1.05);
+        }
+        
+        .product-info-detail {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .breadcrumb {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #777;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 4px;
+        }
+        
+        .breadcrumb i {
+            color: #febd69;
+            margin: 0 5px;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #232f3e;
+        }
+        
+        .product-rating {
+            color: #FFA41C;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-rating span {
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .product-price-detail {
+            font-size: 2.2rem;
+            color: #B12704;
+            font-weight: bold;
+            margin: 20px 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .product-price-detail small {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #565959;
+        }
+        
+        .product-description {
+            color: #555;
+            line-height: 1.8;
+            margin: 25px 0;
+            font-size: 1rem;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-right: 4px solid #febd69;
+        }
+        
+        .product-meta {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border: 1px solid #eee;
+        }
+        
+        .product-meta p {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-meta strong {
+            color: #232f3e;
+            min-width: 120px;
+        }
+        
+        .product-meta i {
+            color: #febd69;
+            width: 20px;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .quantity-selector label {
+            font-weight: 600;
+            color: #232f3e;
+        }
+        
+        .quantity-selector input {
+            width: 80px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-selector input:focus {
+            border-color: #febd69;
+            outline: none;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .btn-buy, .btn-cart {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-buy {
+            background: #ff9f00;
+            color: white;
+        }
+        
+        .btn-buy:hover {
+            background: #e68a00;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-cart {
+            background: #febd69;
+            color: #131921;
+        }
+        
+        .btn-cart:hover {
+            background: #f3a847;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: #555;
+            text-decoration: none;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            color: #febd69;
+            background: #fff8e1;
+            transform: translateX(-5px);
+        }
+        
+        .back-link i {
+            color: #febd69;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            grid-column: 1/-1;
+        }
+        
+        .loading i {
+            font-size: 3rem;
+            color: #febd69;
+        }
+        
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+            .product-title {
+                font-size: 1.6rem;
+            }
+            .product-price-detail {
+                font-size: 1.8rem;
+            }
+            .main-images {
+                height: 300px;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .product-meta p {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .product-meta strong {
+                min-width: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-title {
+                font-size: 1.4rem;
+            }
+            .main-images {
+                height: 250px;
+            }
+            .thumbnail {
+                width: 60px;
+                height: 60px;
+            }
+            .quantity-selector {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- واتساب -->
+<a href="https://wa.me/249919000011?text=مرحباً%20زاد،%20أريد%20الاستفسار%20عن%20منتج" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span>تواصل معنا</span>
+</a>
+
+<!-- الهيدر -->
+<header class="amazon-header">
+    <div class="nav-top">
+        <div class="nav-left">
+            <div class="mobile-menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="images/logo.png" alt="ZADZONE" style="height: 40px; width: auto;">
+                    <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                        <span style="color: #ffffff; font-size: 18px; font-weight: 900;">
+                            ZAD<span style="color: #febd69;">ZONE</span>
+                        </span>
+                        <span style="color: #ffffff; font-size: 14px; font-weight: bold;">
+                            زاد<span style="color: #febd69;">زون</span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+            <div class="location">
+                <i class="fas fa-map-marker-alt" style="color: #febd69;"></i>
+                <div class="location-text">
+                    <span class="location-line1">التوصيل إلى</span>
+                    <span class="location-line2">السودان</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-fill">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث في زاد...">
+                <button class="search-button" onclick="searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-right" id="userAuthZone">
+            <!-- سيتحمل ديناميكياً من main.js -->
+        </div>
+    </div>
+
+    <!-- القائمة السفلية -->
+    <div class="nav-bottom">
+        <ul>
+            <li class="has-dropdown">
+                <a href="#"><i class="fas fa-bars"></i> الكل</a>
+                <div class="dropdown-menu mega-dropdown">
+                    <div class="mega-grid">
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">📱 الإلكترونيات</div>
+                            <a href="category.html?cat=جوالات">جوالات</a>
+                            <a href="category.html?cat=تابلت">تابلت</a>
+                            <a href="category.html?cat=لاب توب">لاب توب</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">🏠 الأجهزة المنزلية</div>
+                            <a href="category.html?cat=ثلاجات">ثلاجات</a>
+                            <a href="category.html?cat=غسالات">غسالات</a>
+                            <a href="category.html?cat=مكيفات">مكيفات</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">👔 الملابس</div>
+                            <a href="category.html?cat=ملابس رجالية">رجالية</a>
+                            <a href="category.html?cat=ملابس نسائية">نسائية</a>
+                            <a href="category.html?cat=ملابس أطفال">أطفال</a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li><a href="category.html">جميع المنتجات</a></li>
+            <li><a href="category.html?cat=عروض اليوم" style="color: #febd69;">🔥 عروض اليوم</a></li>
+        </ul>
+    </div>
+</header>
+
+<main class="product-detail-page">
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+    
+    <div class="product-detail-container" id="productDetailContainer">
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p style="margin-top: 15px;">جاري تحميل المنتج...</p>
+        </div>
+    </div>
+</main>
+
+<!-- الفوتر -->
+<footer class="footer">
+    <div class="footer-top">
+        <a href="#">العودة إلى الأعلى</a>
+    </div>
+    
+    <div class="footer-links">
+        <div class="footer-column">
+            <h4>عن زاد</h4>
+            <a href="about.html"><i class="fas fa-store"></i> من نحن</a>
+            <a href="blog.html"><i class="fas fa-blog"></i> المدونة</a>
+        </div>
+        <div class="footer-column">
+            <h4>خدمة العملاء</h4>
+            <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+            <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+            <a href="returns.html"><i class="fas fa-undo-alt"></i> سياسة الإرجاع</a>
+        </div>
+        <div class="footer-column">
+            <h4>الحساب</h4>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+            <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        </div>
+        <div class="footer-column">
+            <h4>تابعنا</h4>
+            <div style="display: flex; gap: 15px;">
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-whatsapp fa-2x"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2026 زاد - جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<!-- القائمة الجانبية للجوال -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-sidebar" id="mobileSidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-user-circle"></i>
+        <div class="sidebar-user-info">
+            <h3>مرحباً، زائر</h3>
+            <p>تسجيل الدخول أو إنشاء حساب</p>
+        </div>
+        <button class="sidebar-close" onclick="toggleSidebar()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-th-large"></i> التصنيفات الرئيسية</h4>
+        <a href="category.html?cat=إلكترونيات"><i class="fas fa-mobile-alt"></i> إلكترونيات</a>
+        <a href="category.html?cat=أجهزة منزلية"><i class="fas fa-home"></i> أجهزة منزلية</a>
+        <a href="category.html?cat=ملابس"><i class="fas fa-tshirt"></i> ملابس</a>
+        <a href="category.html?cat=عطور"><i class="fas fa-spray-can"></i> عطور</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-user"></i> حسابي</h4>
+        <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+        <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> سلة التسوق</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-headset"></i> خدمة العملاء</h4>
+        <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+        <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+        <a href="returns.html"><i class="fas fa-undo-alt"></i> الإرجاع</a>
+        <a href="about.html"><i class="fas fa-store"></i> عن زاد</a>
+    </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore-compat.js"></script>
+
+<!-- ملفات JavaScript -->
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+
+<!-- كود صفحة المنتج -->
+<script>
+    // دالة تغيير الصورة الرئيسية
+    window.changeimages = function(element) {
+        const mainimages = document.getElementById('mainimages');
+        if (mainimages) {
+            mainimages.src = element.src;
+        }
+        
+        document.querySelectorAll('.thumbnail').forEach(thumb => {
+            thumb.classList.remove('active');
+        });
+        
+        element.classList.add('active');
+    };
+
+    // تحميل المنتج عند فتح الصفحة
+    window.addEventListener('load', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+        
+        if (!productId) {
+            document.getElementById('productDetailContainer').innerHTML = `
+                <div style="text-align: center; padding: 50px; grid-column: 1/-1;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 50px; color: #dc3545;"></i>
+                    <h2>لم يتم العثور على المنتج</h2>
+                    <a href="index.html" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background: #febd69; color: #131921; text-decoration: none; border-radius: 5px;">العودة للرئيسية</a>
+                </div>
+            `;
+            return;
+        }
+
+        db.collection('Products').doc(productId).get()
+            .then(doc => {
+                if (!doc.exists) {
+                    throw new Error('المنتج غير موجود');
+                }
+                
+                const product = { id: doc.id, ...doc.data() };
+                
+                document.getElementById('productDetailContainer').innerHTML = `
+                    <div class="product-gallery">
+                        <img src="${product.image || product.images || 'https://via.placeholder.com/600x400?text=صورة+المنتج'}" 
+                             alt="${product.name}" class="main-images" id="mainimages"
+                             onerror="this.src='https://via.placeholder.com/600x400?text=الصورة+غير+متوفرة'">
+                        <div class="thumbnail-images">
+                            <img src="${product.image || product.images || 'https://via.placeholder.com/80'}" 
+                                 class="thumbnail active" onclick="changeimages(this)">
+                            <img src="${product.images2 || product.image || product.images || 'https://via.placeholder.com/80'}" 
+                                 class="thumbnail" onclick="changeimages(this)">
+                        </div>
+                    </div>
+                    
+                    <div class="product-info-detail">
+                        <div class="breadcrumb">
+                            <i class="fas fa-home"></i> الرئيسية 
+                            <i class="fas fa-chevron-left"></i> ${product.category || 'منتجات'} 
+                            <i class="fas fa-chevron-left"></i> ${product.name}
+                        </div>
+                        
+                        <h1 class="product-title">${product.name}</h1>
+                        
+                        <div class="product-rating">
+                            ${generateStars(product.rating || 5)}
+                            <span>(${product.reviews || 0} تقييم)</span>
+                        </div>
+                        
+                        <div class="product-price-detail">
+                            ${Number(product.price).toLocaleString()} <small>ج.س</small>
+                        </div>
+
+                        <div class="product-description">
+                            ${product.description || 'لا يوجد وصف لهذا المنتج'}
+                        </div>
+                        
+                        <div class="product-meta">
+                            <p><i class="fas fa-tag"></i> <strong>القسم:</strong> ${product.category || 'عام'}</p>
+                            <p><i class="fas fa-box"></i> <strong>المتبقي في المخزون:</strong> ${product.quantity || 10} قطعة</p>
+                            <p><i class="fas fa-check-circle" style="color: #28a745;"></i> <strong>حالة المنتج:</strong> جديد</p>
+                            ${product.warranty ? `<p><i class="fas fa-shield-alt"></i> <strong>الضمان:</strong> ${product.warranty}</p>` : ''}
+                        </div>
+                        
+                        <div class="quantity-selector">
+                            <label for="quantity">الكمية:</label>
+                            <input type="number" id="quantity" value="1" min="1" max="${product.quantity || 10}">
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn-buy" onclick="handleBuyNow('${product.id}', '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.image || product.images || ''}')">
+                                <i class="fas fa-bolt"></i> شراء الآن
+                            </button>
+                            <button class="btn-cart" onclick="handleAddToCartFromProduct('${product.id}', '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.image || product.images || ''}')">
+                                <i class="fas fa-cart-plus"></i> أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+            })
+            .catch(error => {
+                console.error('خطأ:', error);
+                document.getElementById('productDetailContainer').innerHTML = `
+                    <div style="text-align: center; padding: 50px; grid-column: 1/-1;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 50px; color: #dc3545;"></i>
+                        <h2>حدث خطأ في تحميل المنتج</h2>
+                        <p>${error.message}</p>
+                        <a href="index.html" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background: #febd69; color: #131921; text-decoration: none; border-radius: 5px;">العودة للرئيسية</a>
+                    </div>
+                `;
+            });
+    });
+
+    // دالة إضافة للسلة من صفحة المنتج
+    window.handleAddToCartFromProduct = function(id, name, price, images) {
+        const quantity = parseInt(document.getElementById('quantity')?.value) || 1;
+        
+        for (let i = 0; i < quantity; i++) {
+            addToCart(id, name, price, images);
+        }
+        
+        showToast('تمت إضافة ' + quantity + ' ' + name + ' للسلة', 'success');
+    };
+
+    // دالة شراء الآن
+    window.handleBuyNow = function(id, name, price, images) {
+        const quantity = parseInt(document.getElementById('quantity')?.value) || 1;
+        
+        for (let i = 0; i < quantity; i++) {
+            addToCart(id, name, price, images);
+        }
+        
+        window.location.href = 'cart.html';
+    };
+
+    // دالة توليد النجوم
+    function generateStars(rating) {
+        let stars = '';
+        for (let i = 1; i <= 5; i++) {
+            if (i <= rating) {
+                stars += '<i class="fas fa-star"></i>';
+            } else if (i - 0.5 <= rating) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                stars += '<i class="far fa-star"></i>';
+            }
+        }
+        return stars;
+    }
+    
+    // دالة عرض الإشعارات
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #232f3e; color: white; padding: 14px 30px;
+            border-radius: 50px; z-index: 10000; box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            font-size: 14px; display: flex; align-items: center; gap: 10px;
+            transition: all 0.3s ease; border-right: 4px solid #febd69;
+        `;
+        const icon = type === 'success' ? '✅' : '❌';
+        toast.innerHTML = `${icon} ${message}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+</script>
+
+</body>
+</html>

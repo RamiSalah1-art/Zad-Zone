@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الإرجاع - زاد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* أنماط إضافية خاصة بصفحة سياسة الإرجاع */
+        .returns-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .returns-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .returns-header {
+            background: linear-gradient(135deg, #131921 0%, #232f3e 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 4px solid #febd69;
+        }
+
+        .returns-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .returns-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .returns-body {
+            padding: 40px;
+        }
+
+        .policy-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-right: 4px solid #febd69;
+        }
+
+        .policy-section h2 {
+            color: #232f3e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+        }
+
+        .policy-section h2 i {
+            color: #febd69;
+        }
+
+        .policy-section p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .policy-list {
+            list-style: none;
+        }
+
+        .policy-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #ddd;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .policy-list li:last-child {
+            border-bottom: none;
+        }
+
+        .policy-list i {
+            color: #28a745;
+            font-size: 1.1rem;
+            width: 24px;
+        }
+
+        .policy-list i.fa-times-circle {
+            color: #dc3545;
+        }
+
+        .step-number-circle {
+            width: 28px;
+            height: 28px;
+            background: #febd69;
+            color: #131921;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 8px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-right: 4px solid #ffc107;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .highlight i {
+            color: #ffc107;
+            font-size: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #febd69;
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: #febd69;
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            color: #232f3e;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .info-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .returns-header h1 {
+                font-size: 1.8rem;
+            }
+            .returns-header p {
+                font-size: 1rem;
+            }
+            .returns-body {
+                padding: 25px;
+            }
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .policy-section {
+                padding: 20px;
+            }
+            .policy-section h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .returns-header {
+                padding: 30px 20px;
+            }
+            .returns-header h1 {
+                font-size: 1.5rem;
+            }
+            .returns-body {
+                padding: 20px;
+            }
+            .policy-list li {
+                font-size: 0.9rem;
+                padding: 10px 0;
+            }
+            .highlight {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- واتساب -->
+<a href="https://wa.me/249919000011?text=مرحباً%20زاد،%20أريد%20الاستفسار%20عن%20سياسة%20الإرجاع" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span>تواصل معنا</span>
+</a>
+
+<!-- الهيدر -->
+<header class="amazon-header">
+    <div class="nav-top">
+        <div class="nav-left">
+            <div class="mobile-menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="images/logo.png" alt="ZADZONE" style="height: 40px; width: auto;">
+                    <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                        <span style="color: #ffffff; font-size: 18px; font-weight: 900;">
+                            ZAD<span style="color: #febd69;">ZONE</span>
+                        </span>
+                        <span style="color: #ffffff; font-size: 14px; font-weight: bold;">
+                            زاد<span style="color: #febd69;">زون</span>
+                        </span>
+                    </div>
+                </a>
+            </div>
+            <div class="location">
+                <i class="fas fa-map-marker-alt" style="color: #febd69;"></i>
+                <div class="location-text">
+                    <span class="location-line1">التوصيل إلى</span>
+                    <span class="location-line2">السودان</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-fill">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث في زاد...">
+                <button class="search-button" onclick="searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-right" id="userAuthZone">
+            <!-- سيتحمل ديناميكياً من main.js -->
+        </div>
+    </div>
+
+    <!-- القائمة السفلية -->
+    <div class="nav-bottom">
+        <ul>
+            <li class="has-dropdown">
+                <a href="#"><i class="fas fa-bars"></i> الكل</a>
+                <div class="dropdown-menu mega-dropdown">
+                    <div class="mega-grid">
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">📱 الإلكترونيات</div>
+                            <a href="category.html?cat=جوالات">جوالات</a>
+                            <a href="category.html?cat=تابلت">تابلت</a>
+                            <a href="category.html?cat=لاب توب">لاب توب</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">🏠 الأجهزة المنزلية</div>
+                            <a href="category.html?cat=ثلاجات">ثلاجات</a>
+                            <a href="category.html?cat=غسالات">غسالات</a>
+                            <a href="category.html?cat=مكيفات">مكيفات</a>
+                        </div>
+                        <div class="dropdown-section">
+                            <div class="dropdown-section-title">👔 الملابس</div>
+                            <a href="category.html?cat=ملابس رجالية">رجالية</a>
+                            <a href="category.html?cat=ملابس نسائية">نسائية</a>
+                            <a href="category.html?cat=ملابس أطفال">أطفال</a>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            <li><a href="category.html">جميع المنتجات</a></li>
+            <li><a href="category.html?cat=عروض اليوم" style="color: #febd69;">🔥 عروض اليوم</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- المحتوى الرئيسي -->
+<main class="returns-container">
+    <div class="returns-card">
+        <div class="returns-header">
+            <h1>🔄 سياسة الإرجاع والاستبدال</h1>
+            <p>نضمن لك تجربة تسوق آمنة ومرضية</p>
+        </div>
+
+        <div class="returns-body">
+            <!-- مدة الإرجاع -->
+            <div class="policy-section">
+                <h2><i class="fas fa-clock"></i> مدة الإرجاع</h2>
+                <p>يمكنك إرجاع أي منتج خلال <strong>14 يوم</strong> من تاريخ استلام الطلب.</p>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>14 يوم</h3>
+                        <p>فترة كافية للتأكد من المنتج</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-box-open"></i>
+                        <h3>استرجاع سهل</h3>
+                        <p>نقبل المنتج بحالته الأصلية</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شروط الإرجاع -->
+            <div class="policy-section">
+                <h2><i class="fas fa-clipboard-check"></i> شروط الإرجاع</h2>
+                <ul class="policy-list">
+                    <li><i class="fas fa-check-circle"></i> أن يكون المنتج في نفس الحالة التي استلمته بها</li>
+                    <li><i class="fas fa-check-circle"></i> الاحتفاظ بالعبوة الأصلية والتغليف</li>
+                    <li><i class="fas fa-check-circle"></i> عدم استخدام المنتج (ما عدا للفحص)</li>
+                    <li><i class="fas fa-check-circle"></i> وجود الفاتورة الأصلية أو رقم الطلب</li>
+                    <li><i class="fas fa-check-circle"></i> إرجاع المنتج خلال 14 يوم من تاريخ الاستلام</li>
+                </ul>
+            </div>
+
+            <!-- المنتجات غير القابلة للإرجاع -->
+            <div class="policy-section">
+                <h2><i class="fas fa-ban" style="color: #dc3545;"></i> المنتجات غير القابلة للإرجاع</h2>
+                <ul class="policy-list">
+                    <li><i class="fas fa-times-circle"></i> المنتجات التي تم فتحها واستخدامها</li>
+                    <li><i class="fas fa-times-circle"></i> الملابس الداخلية والمايوهات</li>
+                    <li><i class="fas fa-times-circle"></i> منتجات العناية الشخصية المفتوحة</li>
+                    <li><i class="fas fa-times-circle"></i> المنتجات الغذائية بعد فتحها</li>
+                    <li><i class="fas fa-times-circle"></i> المنتجات المخصصة حسب الطلب</li>
+                </ul>
+            </div>
+
+            <!-- طريقة استرجاع المبلغ -->
+            <div class="policy-section">
+                <h2><i class="fas fa-money-bill-wave"></i> طريقة استرجاع المبلغ</h2>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <i class="fas fa-university"></i>
+                        <h3>تحويل بنكي</h3>
+                        <p>نقوم بتحويل المبلغ لحسابك خلال 3-5 أيام عمل</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-wallet"></i>
+                        <h3>محفظة زاد</h3>
+                        <p>إضافة الرصيد لمحفظتك للتسوق لاحقاً</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- خطوات الإرجاع -->
+            <div class="policy-section">
+                <h2><i class="fas fa-steps"></i> خطوات إرجاع المنتج</h2>
+                <ul class="policy-list">
+                    <li><span class="step-number-circle">١</span> تواصل معنا عبر واتساب على الرقم 249919000011</li>
+                    <li><span class="step-number-circle">٢</span> أرسل رقم الطلب وصورة المنتج</li>
+                    <li><span class="step-number-circle">٣</span> انتظر تأكيد فريق خدمة العملاء</li>
+                    <li><span class="step-number-circle">٤</span> قم بشحن المنتج إلينا (نحن نتحمل تكلفة الشحن)</li>
+                    <li><span class="step-number-circle">٥</span> بعد الفحص، سنقوم باسترجاع المبلغ فوراً</li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                    <strong>ملاحظة مهمة:</strong> في حالة وجود عيب مصنعي، نحن نتحمل كامل تكلفة الشحن والإرجاع، ونقوم باستبدال المنتج فوراً.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- الفوتر -->
+<footer class="footer">
+    <div class="footer-top">
+        <a href="#">العودة إلى الأعلى</a>
+    </div>
+    
+    <div class="footer-links">
+        <div class="footer-column">
+            <h4>عن زاد</h4>
+            <a href="about.html"><i class="fas fa-store"></i> من نحن</a>
+            <a href="blog.html"><i class="fas fa-blog"></i> المدونة</a>
+        </div>
+        <div class="footer-column">
+            <h4>خدمة العملاء</h4>
+            <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+            <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+            <a href="returns.html"><i class="fas fa-undo-alt"></i> سياسة الإرجاع</a>
+        </div>
+        <div class="footer-column">
+            <h4>الحساب</h4>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+            <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        </div>
+        <div class="footer-column">
+            <h4>تابعنا</h4>
+            <div style="display: flex; gap: 15px;">
+                <a href="#"><i class="fab fa-facebook fa-2x"></i></a>
+                <a href="#"><i class="fab fa-instagram fa-2x"></i></a>
+                <a href="#"><i class="fab fa-whatsapp fa-2x"></i></a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2026 زاد - جميع الحقوق محفوظة</p>
+    </div>
+</footer>
+
+<!-- القائمة الجانبية للجوال -->
+<div class="overlay" id="overlay"></div>
+<div class="mobile-sidebar" id="mobileSidebar">
+    <div class="sidebar-header">
+        <i class="fas fa-user-circle"></i>
+        <div class="sidebar-user-info">
+            <h3>مرحباً، زائر</h3>
+            <p>تسجيل الدخول أو إنشاء حساب</p>
+        </div>
+        <button class="sidebar-close" onclick="toggleSidebar()">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-th-large"></i> التصنيفات الرئيسية</h4>
+        <a href="category.html?cat=إلكترونيات"><i class="fas fa-mobile-alt"></i> إلكترونيات</a>
+        <a href="category.html?cat=أجهزة منزلية"><i class="fas fa-home"></i> أجهزة منزلية</a>
+        <a href="category.html?cat=ملابس"><i class="fas fa-tshirt"></i> ملابس</a>
+        <a href="category.html?cat=عطور"><i class="fas fa-spray-can"></i> عطور</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-user"></i> حسابي</h4>
+        <a href="login.html"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</a>
+        <a href="register.html"><i class="fas fa-user-plus"></i> إنشاء حساب</a>
+        <a href="cart.html"><i class="fas fa-shopping-cart"></i> سلة التسوق</a>
+    </div>
+    <div class="sidebar-section">
+        <h4><i class="fas fa-headset"></i> خدمة العملاء</h4>
+        <a href="contact.html"><i class="fas fa-phone-alt"></i> اتصل بنا</a>
+        <a href="shipping.html"><i class="fas fa-truck"></i> الشحن والتوصيل</a>
+        <a href="returns.html"><i class="fas fa-undo-alt"></i> الإرجاع</a>
+        <a href="about.html"><i class="fas fa-store"></i> عن زاد</a>
+    </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth-compat.js"></script>
+
+<!-- ملفات JavaScript -->
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
